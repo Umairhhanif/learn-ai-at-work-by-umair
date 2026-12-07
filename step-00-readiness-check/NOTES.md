@@ -13,8 +13,10 @@ Done on 6 December 2026.
 | 7. Working in a Claude project | Yes | — ran C1 and C2 in my project thread: Claude gave its plan before writing, I approved, no commit made by Claude |
 | Route | Free | — |
 
+Time taken: about 1 hour.
+
 ## Reflection
 
-- **What I learned:**
-- **What was hard, and how I got past it:**
-- **What I will learn next on my own:**
+- **What I learned:** I worked through the whole of Step 00, and on the first attempt every check gave the result the bootcamp's files said it should. Setting up GitHub and GitHub Desktop, making a Claude project on my own folder, and reading the client's files all worked as the step described.
+- **What was hard, and how I got past it:** GitHub Desktop refused to commit because of a lock error. I read the message, found the leftover lock file, deleted it, and the commit worked on the second try. What I learned from that is to read the error before reacting.
+- **What I will learn next on my own:** How to clear a Git lock safely, and how to recover a repository without deleting it, so that one small mistake never costs me the whole clone.
