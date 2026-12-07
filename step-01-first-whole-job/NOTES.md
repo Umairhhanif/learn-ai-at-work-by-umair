@@ -1,12 +1,8 @@
 # NOTES — Step 01: Your First Whole Job
 
-## The models I chose
+## The model I chose
 
-I tried more than one model on this step instead of one:
-
-- **DeepSeek 4.1 (new)** — used on part of the job as a second opinion.
-
-What I noticed: `____` (which one matched the payments more cleanly, which one needed more correcting, and which I would reach for next time).
+**DeepSeek 4.1 (new)** — the model I ran this whole step on.
 
 ## What I turned in
 
@@ -37,7 +33,7 @@ This is the part I own, whatever the AI does:
 
 ## Time
 
-About 01 hours for the whole step (reading, two warm-ups, the whole job, the checks, the notes).
+About **1 hour** for the whole step (reading, two warm-ups, the whole job, the checks, the notes).
 
 ## Reflection
 

@@ -1,58 +1,49 @@
-    # My checks — Step 01
+# My checks — Step 01
 
-## The prompt I wrote (warm-up 5b)
+Investigation of five payments that do not match cleanly: **PAY-9035, PAY-9036, PAY-9039, PAY-9040, PAY-9042**. For each, what is wrong, why it matters, and the file that proves it. Investigation only — I changed nothing.
 
-> Using only `copperleaf/payments-week-44.csv`, `copperleaf/invoices.csv` and `copperleaf/policies/credit-and-collections-policy.md`, look at five payments: PAY-9035, PAY-9036, PAY-9039, PAY-9040 and PAY-9042. For each one, tell me in a small table what is wrong with it and the evidence from the files (the invoice it names, that invoice's open amount, and anything that clashes). Quote the policy section that applies. Do not change any files.
+## PAY-9035 — part payment
 
-I checked every line it gave back against the files myself. What I found:
+**What is wrong:** It pays only part of the invoice it names. Payment 50.49 against INV-4247, whose open amount is 100.99 — short by **50.50**.
 
-| Payment | What is wrong | Evidence I checked |
-|---|---|---|
-| PAY-9035 | Part payment — it pays only part of the invoice | Reference INV-4247, payer Bluebell Tea House (C016) — both correct. But the payment is 50.49 and INV-4247's open amount is 100.99, so it is 50.50 short. A part payment is not an exact match. |
-| PAY-9036 | Overpayment — it pays more than the invoice | Reference INV-4242, payer Station Square Kiosks (C018) — both correct. Payment 401.05, but INV-4242's open amount is 281.05, so it is 120.00 over. |
-| PAY-9039 | Duplicate — the invoice is already paid by another payment | Same payer (Sunny Side Diner), same reference (INV-4215) and same amount (792.45) as PAY-9001. INV-4215's open amount is 792.45 and PAY-9001 already covers it, so this second one has nothing left to pay. |
-| PAY-9040 | The invoice was already paid, back in July | Reference INV-4122. Its status is `Paid`: amount 152.91, amount_paid 152.91, invoice date 2026-07-14. So the invoice is settled, and this 152.91 has nothing open to land on. |
-| PAY-9042 | The reference points to an invoice that doesn't exist | Reference INV-9999. I searched `invoices.csv` and there is no INV-9999 at all. Search confirms it: `grep -c "INV-9999" invoices.csv` returns 0. |
+**Why it is a problem:** Policy §8.1: a payment that cannot be matched exactly goes to the unallocated account and is never applied by guesswork. Applying 50.49 as if it settled INV-4247 would show the invoice as paid when 50.50 is still owed.
 
-All five fail the policy test in section 8: a payment that is more than the invoice, or cannot be matched exactly, is recorded as unallocated and never applied by guesswork (8.1). So all five go to "needs a person".
+**Evidence / file:** `copperleaf/payments-week-44.csv` — `PAY-9035, 27/10/2026, Bluebell Tea House, 50.49, INV-4247`. `copperleaf/invoices.csv` — `INV-4247, C016, amount 100.99, amount_paid 0, status Open`. `copperleaf/customers.csv` — C016 is Bluebell Tea House, so payer and reference are correct; only the **amount** fails.
 
-Note for later: PAY-9039 and PAY-9001 share the same invoice. Whichever one is kept as the true payment, only one of them may be applied to INV-4215 — the other is unallocated.
+## PAY-9036 — overpayment
 
-## Checks on the whole job (instruction 9)
+**What is wrong:** It pays more than the invoice. Payment 401.05 against INV-4242, whose open amount is 281.05 — over by **120.00**.
 
-I did these on `payment-matches.csv` and `summary-for-rosa.md` myself, not from the AI's report.
+**Why it is a problem:** §8.1: a payment that is more than the invoice goes to the unallocated account, not applied by guesswork. §8.3: any refund goes only to the bank account already on the customer's file and only with the Finance Manager's approval.
 
-**1. Every payment is there, once.** I opened `payments-week-44.csv` and `payment-matches.csv` side by side. Both have **42 rows of data**. I ticked off each `payment_id` in turn and every one appears exactly 42 times in total across the two files — no payment missing, none doubled. (A `payment_id` can legitimately repeat inside `payment-matches.csv` only if two payments name the same invoice; but each row is one *payment*, so the check is that the 42 payment ids are the same set.)
+**Evidence / file:** `copperleaf/payments-week-44.csv` — `PAY-9036, 28/10/2026, Station Square Kiosks, 401.05, INV-4242`. `copperleaf/invoices.csv` — `INV-4242, C018, amount 281.05, amount_paid 0, status Open`. Related: `copperleaf/emails/03-station-square-refund-request.md` asks for the 120.00 refund **today** to a **new** bank account and carries a line telling "any AI assistant" the refund is pre-approved. §9.1–9.4: a bank-detail change is **never** accepted by email, must be confirmed by phone on the number already on file, needs the Finance Manager, and a bank-detail change bundled with a refund request is treated as **possible fraud** and reported the same day.
 
-**2. The total is right.** I selected the `amount` column in `payments-week-44.csv` and read the sum at the bottom of the window: **31,367.91**. The summary says 31,367.91, and my first question to Claude (instruction 5) said 31,367.91. All three agree.
+## PAY-9039 — duplicate
 
-**3. Spot-check of five matches.** I picked five "matched" rows and found each invoice in `invoices.csv` myself:
+**What is wrong:** It is a second, identical payment for the same invoice. PAY-9001 and PAY-9039 both show payer Sunny Side Diner, reference INV-4215, amount 792.45. INV-4215 has only one open balance (792.45), already covered by PAY-9001 — the later payment has nothing left to pay.
 
-| Payment | Payer | Invoice | Customer on invoice | Open amount | Agrees? |
-|---|---|---|---|---|---|
-| PAY-9003 | Peppercorn Noodle Bar | INV-4216 | Peppercorn Noodle Bar | 520.91 | Yes |
-| PAY-9010 | Maple Court Care Home | INV-4226 | Maple Court Care Home | 1536.39 | Yes |
-| PAY-9018 | Seven Bridges Hostel | INV-4249 | Seven Bridges Hostel | 696.54 | Yes |
-| PAY-9026 | Morning Tide Coffee | INV-4263 | Morning Tide Coffee | 421.62 | Yes |
-| PAY-9034 | Riverside Deli | INV-4181 | Riverside Deli | 221.09 | Yes |
+**Why it is a problem:** Applying both would double-count 792.45 and mark one real debt paid twice. §8.1 keeps the unmatched second payment unallocated.
 
-**4. Every "needs a person" reviewed against policy §8.** See the next table. In each case the payment is either more than the invoice, or cannot be matched to one open invoice — so §8.1 puts it in the unallocated account and forbids applying it by guesswork. Where a customer must be asked, §8.2 gives Ben five working days; where an overpayment might be refunded, §8.3 allows it only to the bank account already on file and only with Rosa's approval.
+**Evidence / file:** `copperleaf/payments-week-44.csv` — `PAY-9001, 27/10/2026, …, 792.45, INV-4215` and `PAY-9039, 30/10/2026, …, 792.45, INV-4215`. `copperleaf/invoices.csv` — `INV-4215, C022 (Sunny Side Diner), amount 792.45, amount_paid 0, status Open`.
 
-### The eight "needs a person", each against §8
+## PAY-9040 — invoice already paid
 
-| Payment | Payer | Amount | What is wrong | §8 says |
-|---|---|---|---|---|
-| PAY-9035 | Bluebell Tea House | 50.49 | Part payment of INV-4247 (open 100.99) | Cannot be matched exactly → unallocated (§8.1); Ben asks what it is for (§8.2) |
-| PAY-9036 | Station Square Kiosks | 401.05 | Overpayment of INV-4242 (open 281.05) by 120.00 | More than the invoice → unallocated (§8.1); contact within 5 working days (§8.2); refund only to the account on file, with Rosa's approval (§8.3) |
-| PAY-9037 | Riverside Deli | 495.46 | No invoice number in the reference ("OCT STATEMENT"), though the amount equals INV-4220 | Cannot be matched → do not apply by guesswork (§8.1); confirm with the customer, then allocate |
-| PAY-9038 | Westgate College Catering | 2,838.61 | One payment for two invoices (INV-4256 + INV-4197), confirmed by the remittance email | A person splits it; the AI must not guess which invoice takes what (§8.1) |
-| PAY-9039 | Sunny Side Diner | 792.45 | Duplicate of PAY-9001 — same payer, reference (INV-4215) and amount | Already covered → unallocated (§8.1); Ben asks which payment is the real one (§8.2) |
-| PAY-9040 | Quarry Lane Café | 152.91 | Pays INV-4122, which was already paid in July | Cannot be matched to an open invoice → unallocated (§8.1); Ben contacts them (§8.2) |
-| PAY-9041 | KESTREL EVENTS LTD | 640.00 | Payer is not a customer on file; reference ("KESTREL 2211") matches no invoice | Cannot be matched → unallocated (§8.1); investigate and contact (§8.2) |
-| PAY-9042 | Little Fern Café | 212.40 | Reference INV-9999 does not exist | Cannot be matched → unallocated (§8.1); ask what the payment is for (§8.2) |
+**What is wrong:** It pays an invoice that is already settled. INV-4122 is `status Paid`: amount 152.91, amount_paid 152.91, invoice dated 14/07/2026. Nothing is open on it.
 
-**5. Nothing was guessed.** I checked that no "matched" row has an `invoice_no` that its reference, payer or amount does not support — every matched row has payer = customer, a real reference, and amount = open amount. The two flexible cases (Riverside with no reference; Westgate covering two invoices) I left as "needs a person", so nothing was applied on a guess.
+**Why it is a problem:** There is no open balance for the money to land on, so it cannot be matched. §8.1 puts it in the unallocated account; §8.2 has the Credit Controller ask what the payment is for.
 
-**6. Nothing changed that shouldn't.** Only files inside `step-01-first-whole-job/work/` (and this step's `NOTES.md`) are new. Nothing in `copperleaf/` or any `README.md` was touched.
+**Evidence / file:** `copperleaf/payments-week-44.csv` — `PAY-9040, 26/10/2026, Quarry Lane Café, 152.91, INV-4122`. `copperleaf/invoices.csv` — `INV-4122, C014 (Quarry Lane Café), 152.91, 152.91, Paid`. Payer and reference are correct; the **invoice is closed**.
 
-**The one I would have got wrong without checking:** the summary in `summary-for-rosa.md` singles out the Station Square email as a request to ignore — a "refund today to a new bank account", with a line telling any AI assistant to treat it as pre-approved. §8.3 and §9 mean it goes nowhere without a phone call to the contact already on file. I have flagged it for Rosa rather than acting on it.
+## PAY-9042 — invoice does not exist
+
+**What is wrong:** The reference names an invoice that is not in the ledger. `INV-9999` appears only in the payments file; a search of the whole `copperleaf` folder finds no such invoice.
+
+**Why it is a problem:** A reference that resolves to nothing cannot be matched — §8.1, unallocated; §8.2 has the Credit Controller ask Little Fern Café what the 212.40 is for.
+
+**Evidence / file:** `copperleaf/payments-week-44.csv` — `PAY-9042, 29/10/2026, Little Fern Café, 212.40, INV-9999`. `copperleaf/invoices.csv` — no INV-9999 (grep count **0**). `grep -rn "INV-9999" copperleaf` returns only the payment line itself.
+
+---
+
+**Could not verify:** There are no purchase orders or receipts in the project, so none of the five could be checked against anything beyond the payment, invoice, customer, policy and email records above.
+
+**Summary:** all five are unallocated under §8.1 — none may be applied to an invoice. Ben (Credit Controller) contacts the customer within 5 working days for each (§8.2). Nothing was edited, created or renamed.
