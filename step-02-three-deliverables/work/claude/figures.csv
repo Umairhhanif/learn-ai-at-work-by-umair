@@ -1,0 +1,41 @@
+invoice_no,customer,invoice_date,due_date,amount_open,days_overdue,age_band
+INV-4141,Harbourline Hotels Group,23/07/2026,22/08/2026,1414.76,72,61-90
+INV-4161,Harbourline Hotels Group,06/08/2026,05/09/2026,1115.12,58,31-60
+INV-4193,Harbourline Hotels Group,26/08/2026,25/09/2026,2583.78,38,31-60
+INV-4196,Pocket Espresso Bar,27/08/2026,26/09/2026,210.07,37,31-60
+INV-4206,Pocket Espresso Bar,04/09/2026,04/10/2026,129.15,29,1-30
+INV-4207,Harbourline Hotels Group,04/09/2026,04/10/2026,2852.39,29,1-30
+INV-4217,Seven Bridges Hostel,14/09/2026,14/10/2026,341.14,19,1-30
+INV-4220,Riverside Deli,16/09/2026,16/10/2026,495.46,17,1-30
+INV-4221,Maple Court Care Home,17/09/2026,17/10/2026,1487.44,16,1-30
+INV-4224,Westgate College Catering,18/09/2026,18/10/2026,3037.99,15,1-30
+INV-4231,Westgate College Catering,24/09/2026,24/10/2026,941.00,9,1-30
+INV-4234,Fig & Honey Patisserie,25/09/2026,25/10/2026,187.61,8,1-30
+INV-4237,Morning Tide Coffee,28/09/2026,28/10/2026,202.72,5,1-30
+INV-4238,Harbourline Hotels Group,28/09/2026,28/10/2026,2245.74,5,1-30
+INV-4245,Fig & Honey Patisserie,01/10/2026,31/10/2026,521.27,2,1-30
+INV-4247,Bluebell Tea House,05/10/2026,04/11/2026,50.50,-2,Not yet due
+INV-4251,Corner Cup Coffee Co.,07/10/2026,06/11/2026,818.52,-4,Not yet due
+INV-4262,The Lantern Room,13/10/2026,12/11/2026,1245.69,-10,Not yet due
+INV-4265,Station Square Kiosks,15/10/2026,14/11/2026,474.49,-12,Not yet due
+INV-4266,Westgate College Catering,16/10/2026,15/11/2026,720.54,-13,Not yet due
+INV-4268,Ember Grill House,19/10/2026,18/11/2026,471.09,-16,Not yet due
+INV-4269,Morning Tide Coffee,19/10/2026,18/11/2026,429.66,-16,Not yet due
+INV-4270,Station Square Kiosks,20/10/2026,19/11/2026,522.36,-17,Not yet due
+INV-4271,Little Fern Café,20/10/2026,19/11/2026,431.80,-17,Not yet due
+INV-4272,The Lantern Room,21/10/2026,20/11/2026,1614.43,-18,Not yet due
+INV-4273,Riverside Deli,21/10/2026,20/11/2026,412.23,-18,Not yet due
+INV-4274,Morning Tide Coffee,22/10/2026,21/11/2026,537.74,-19,Not yet due
+INV-4275,Saltmarsh Inn,22/10/2026,21/11/2026,2157.01,-19,Not yet due
+INV-4276,Peppercorn Noodle Bar,23/10/2026,22/11/2026,596.28,-20,Not yet due
+INV-4277,Quarry Lane Café,26/10/2026,25/11/2026,208.04,-23,Not yet due
+INV-4278,Fig & Honey Patisserie,26/10/2026,25/11/2026,607.15,-23,Not yet due
+INV-4279,The Lantern Room,26/10/2026,25/11/2026,1974.83,-23,Not yet due
+INV-4280,Maple Court Care Home,27/10/2026,26/11/2026,930.40,-24,Not yet due
+INV-4281,Olive & Thyme Kitchen,27/10/2026,26/11/2026,773.13,-24,Not yet due
+INV-4282,The Lantern Room,28/10/2026,27/11/2026,360.92,-25,Not yet due
+INV-4283,Brickyard Bistro,28/10/2026,27/11/2026,796.19,-25,Not yet due
+INV-4284,The Lantern Room,29/10/2026,28/11/2026,1289.04,-26,Not yet due
+INV-4285,Riverside Deli,30/10/2026,29/11/2026,236.74,-27,Not yet due
+INV-4286,Morning Tide Coffee,30/10/2026,29/11/2026,369.77,-27,Not yet due
+INV-4199,Brickyard Bistro,31/08/2026,30/09/2026,1084.06,,Disputed
